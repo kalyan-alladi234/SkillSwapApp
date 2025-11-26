@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSwap App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <nav>
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4s7l-Yf41Qe0IITBw1KeyngzOetlRE0NbbA&s" alt="SkillSwap Logo" onerror="this.onerror=null;this.src='https://placehold.co/32x32/cccccc/000000?text=Logo';">
+            SkillSwap
+        </div>
+        <ul>
+            <li><a onclick="displayPage('profileSection')">Profile</a></li>
+            <li><a onclick="displayPage('matchesSection')">Matches</a></li>
+            <li><a onclick="displayPage('sessionsSection')">Sessions</a></li>
+            <li><a onclick="displayPage('forumSection')">Forum</a></li>
+            <li><a onclick="displayPage('messagingSection')">Messages</a></li>
+            <li><a onclick="displayPage('feedbackSection')">Feedback</a></li>
+            <li><button class="toggle-dark-nav" onclick="toggleDarkMode()">Toggle Dark Mode</button></li>
+            <li><button id="logoutBtn" class="hidden" onclick="logout()">Logout</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div id="authContainer" class="auth-card">
+            <div id="loginSection">
+                <h2>Welcome Back!</h2>
+                <input type="email" id="loginEmail" placeholder="Email" required />
+                <input type="password" id="loginPassword" placeholder="Password" required />
+                <button id="loginBtn">Login</button>
+                <p class="auth-switch-text">Don't have an account? <a href="#" id="showRegisterBtn">Register here</a></p>
+            </div>
+
+            <div id="registerSection" class="hidden">
+                <h2>Create Your SkillSwap Account</h2>
+                <input type="email" id="registerEmail" placeholder="Email" required />
+                <input type="password" id="registerPassword" placeholder="Password" required />
+                <input type="password" id="registerConfirmPassword" placeholder="Confirm Password" required />
+                <button id="registerBtn">Register</button>
+                <p class="auth-switch-text">Already have an account? <a href="#" id="showLoginBtn">Login here</a></p>
+            </div>
+            <p id="authMessage" class="message hidden"></p>
+        </div>
+
+        <div id="appContent" class="hidden">
+            <div id="profileSection" class="app-page-section">
+                <div class="card">
+                    <h2>Your SkillSwap Profile</h2>
+                    <form id="profileForm">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" placeholder="Your Name" />
+
+                        <label for="teach">I can teach:</label>
+                        <input type="text" id="teach" placeholder="e.g., JavaScript, Cooking" />
+                        <label for="teachSkillLevel">My teaching skill level:</label>
+                        <select id="teachSkillLevel">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+
+                        <label for="learn">I want to learn:</label>
+                        <input type="text" id="learn" placeholder="e.g., Python, Guitar" />
+                        <label for="learnSkillLevel">My learning interest level:</label>
+                        <select id="learnSkillLevel">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+
+                        <label for="interests">Interests (comma-separated):</label>
+                        <textarea id="interests" placeholder="e.g., reading, hiking, gaming" rows="2"></textarea>
+
+                        <button type="submit">Save Profile</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="matchesSection" class="app-page-section" style="display: none;">
+                <div class="card">
+                    <h2>Potential Skill Matches</h2>
+                    <h3>New Match Notifications</h3>
+                    <div id="matchNotifications">
+                        <p>Waiting for relevant skill matches...</p>
+                    </div>
+                    <h3>Your Matches</h3>
+                    <div id="matchResults">
+                        <p>Update your profile to find matches!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sessionsSection" class="app-page-section">
+                <div class="card">
+                    <h2>Exchange Sessions</h2>
+                    <h3>Propose a New Session</h3>
+                    <input type="email" id="sessionPartnerEmail" placeholder="Partner's Email" required />
+                    <input type="text" id="sessionSkill" placeholder="Skill to Exchange (e.g., Python Basics)" required />
+                    <input type="datetime-local" id="sessionDateTime" required />
+                    <label for="sessionDuration">Duration (minutes):</label>
+                    <select id="sessionDuration">
+                        <option value="30">30 minutes</option>
+                        <option value="60">60 minutes</option>
+                        <option value="90">90 minutes</option>
+                    </select>
+                    <label for="sessionType">Session Type:</label>
+                    <select id="sessionType">
+                        <option value="virtual">Virtual</option>
+                        <option value="in-person">In-person</option>
+                    </select>
+                    <button onclick="scheduleSession()">Schedule Session</button>
+
+                    <h3>Your Upcoming Sessions</h3>
+                    <div id="upcomingSessions">
+                        <p>No upcoming sessions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="forumSection" class="app-page-section">
+                <div class="card">
+                    <h2>Community Forum</h2>
+                    <h3>Create a New Post</h3>
+                    <input type="text" id="forumTitle" placeholder="Post Title" required />
+                    <textarea id="forumContent" placeholder="Your post content..." rows="5"></textarea>
+                    <button onclick="submitForumPost()">Post to Forum</button>
+                    <h3>Recent Posts</h3>
+                    <div id="forumPosts">
+                        <p>No forum posts yet. Be the first to post!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="messagingSection" class="app-page-section">
+                <div class="card">
+                    <h2>In-App Messaging</h2>
+                    <div id="chatMessages"></div>
+                    <textarea id="chatBox" placeholder="Type your message here..."></textarea>
+                    <button onclick="sendMessage()">Send Message</button>
+                </div>
+            </div>
+
+            <div id="feedbackSection" class="app-page-section">
+                <div class="card">
+                    <h2>Feedback and Rating System</h2>
+                    <h3>Leave Feedback for a Session</h3>
+                    <input type="email" id="feedbackTargetEmail" placeholder="Email of partner" required />
+                    <select id="rating">
+                        <option value="5">5 Stars - Excellent</option>
+                        <option value="4">4 Stars - Good</option>
+                        <option value="3">3 Stars - Average</option>
+                        <option value="2">2 Stars - Below Average</option>
+                        <option value="1">1 Star - Poor</option>
+                    </select>
+                    <textarea id="feedbackText" placeholder="Your detailed feedback..." rows="3"></textarea>
+                    <button onclick="submitSessionFeedback()">Submit Session Feedback</button>
+                    <h3>Received Feedback</h3>
+                    <div id="receivedFeedback"></div>
+                </div>
+            </div>
+
+            </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
