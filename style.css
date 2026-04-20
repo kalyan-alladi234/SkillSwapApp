@@ -21,7 +21,7 @@ body {
     transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-/* Navigation Bar Styles */
+/* Navigation Bar */
 nav {
     width: 100%;
     background-color: #34495e;
@@ -30,10 +30,11 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
     position: sticky;
     top: 0;
     z-index: 1000;
+    gap: 20px;
 }
 
 nav .logo {
@@ -49,50 +50,48 @@ nav .logo {
 nav .logo img {
     height: 32px;
     vertical-align: middle;
+    border-radius: 50%;
 }
 
 nav ul {
     list-style: none;
     display: flex;
-    gap: 15px;
+    gap: 10px;
     margin: 0;
     padding: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
-nav ul li a {
-    color: #ecf0f1;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
+.nav-link,
+.toggle-dark-nav,
+#logoutBtn {
+    width: auto;
+    margin-top: 0;
     padding: 8px 12px;
-    border-radius: 8px;
-    transition: background-color 0.3s ease, color 0.3s ease;
-    cursor: pointer;
-}
-
-nav ul li a:hover {
-    background-color: #5d6d7e;
-    color: white;
-}
-
-.toggle-dark-nav {
     background: none;
     border: none;
     color: #ecf0f1;
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
     font-size: 0.95rem;
     font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+    box-shadow: none;
+    border-radius: 8px;
+    cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.toggle-dark-nav:hover {
+.nav-link:hover,
+.toggle-dark-nav:hover,
+#logoutBtn:hover {
     background-color: #5d6d7e;
     color: white;
+    transform: none;
+    box-shadow: none;
 }
 
-/* Main Content Area */
 .container {
     max-width: 900px;
     margin: 15px auto;
@@ -126,19 +125,23 @@ h3 {
     color: #555;
     margin-bottom: 10px;
     text-align: center;
+    margin-top: 18px;
 }
 
-/* Card and Form Styles */
-form, .card, .section {
+form,
+.card,
+.section {
     background: #ffffff;
     padding: 25px;
     margin: 15px 0;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
     width: 100%;
     padding: 12px 15px;
     margin: 10px 0;
@@ -151,7 +154,9 @@ input, textarea, select {
     color: #333;
 }
 
-input:focus, textarea:focus, select:focus {
+input:focus,
+textarea:focus,
+select:focus {
     border-color: #3b82f6;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
     background-color: #ffffff;
@@ -167,7 +172,6 @@ label {
     padding-left: 5px;
 }
 
-/* Buttons */
 button {
     width: 100%;
     padding: 12px 20px;
@@ -180,7 +184,7 @@ button {
     font-size: 1.05rem;
     font-weight: 600;
     transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     letter-spacing: 0.2px;
     text-transform: uppercase;
 }
@@ -188,15 +192,14 @@ button {
 button:hover {
     background-color: #0056b3;
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 button:active {
     transform: translateY(0);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-/* Match Results Styling */
 .match {
     padding: 15px;
     background: #e6f7ff;
@@ -204,16 +207,36 @@ button:active {
     margin-bottom: 10px;
     border-radius: 8px;
     color: #0056b3;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.06);
     transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-/* Dark Mode Styles */
+.message {
+    margin-top: 15px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.message.success {
+    background-color: rgba(39, 174, 96, 0.12);
+    color: #27ae60;
+}
+
+.message.error {
+    background-color: rgba(231, 76, 60, 0.12);
+    color: #e74c3c;
+}
+
+/* Dark Mode */
 .dark-mode {
     color: #d1d5db;
 }
 
-.dark-mode h1, .dark-mode h2, .dark-mode h3 {
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3 {
     color: #e2e8f0;
 }
 
@@ -223,40 +246,51 @@ button:active {
 
 .dark-mode nav {
     background-color: #2d3748;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
-.dark-mode nav .logo, .dark-mode nav ul li a {
+
+.dark-mode nav .logo {
     color: #e2e8f0;
 }
-.dark-mode nav ul li a:hover {
+
+.dark-mode .nav-link,
+.dark-mode .toggle-dark-nav,
+.dark-mode #logoutBtn {
+    color: #e2e8f0;
+}
+
+.dark-mode .nav-link:hover,
+.dark-mode .toggle-dark-nav:hover,
+.dark-mode #logoutBtn:hover {
     background-color: #4a5568;
     color: white;
 }
-.dark-mode .toggle-dark-nav {
-    color: #e2e8f0;
-}
-.dark-mode .toggle-dark-nav:hover {
-    background-color: #4a5568;
-}
 
-.dark-mode .card, .dark-mode form, .dark-mode .section {
+.dark-mode .card,
+.dark-mode form,
+.dark-mode .section {
     background: rgba(45, 55, 72, 0.9);
     color: #d1d5db;
     border-color: #4a5568;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
-.dark-mode input, .dark-mode textarea, .dark-mode select {
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
     background: rgba(74, 85, 104, 0.7);
     color: #d1d5db;
     border-color: #5c6a7e;
 }
 
-.dark-mode input::placeholder, .dark-mode textarea::placeholder {
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
     color: #a0aec0;
 }
 
-.dark-mode input:focus, .dark-mode textarea:focus, .dark-mode select:focus {
+.dark-mode input:focus,
+.dark-mode textarea:focus,
+.dark-mode select:focus {
     border-color: #63b3ed;
     box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.35);
     background-color: rgba(74, 85, 104, 0.85);
@@ -266,50 +300,60 @@ button:active {
     background: #3c495e;
     border-color: #5c6a7e;
     color: #e2e8f0;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
 }
 
-/* Scrollable Content Areas */
-#chatMessages, #feedbackList, #forumPosts, #upcomingSessions, #receivedFeedback, #matchNotifications {
-    height: 200px;
+#chatMessages,
+#forumPosts,
+#upcomingSessions,
+#receivedFeedback,
+#matchNotifications {
+    min-height: 120px;
+    max-height: 260px;
     overflow-y: auto;
     border: 1px solid #e2e8f0;
     padding: 15px;
     margin-bottom: 15px;
     background-color: #f7fafc;
     border-radius: 8px;
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
     line-height: 1.5;
 }
 
-.dark-mode #chatMessages, .dark-mode #feedbackList, .dark-mode #forumPosts, .dark-mode #upcomingSessions, .dark-mode #receivedFeedback, .dark-mode #matchNotifications {
+.dark-mode #chatMessages,
+.dark-mode #forumPosts,
+.dark-mode #upcomingSessions,
+.dark-mode #receivedFeedback,
+.dark-mode #matchNotifications {
     background-color: #374151;
     border-color: #4a5568;
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-#chatMessages p, #feedbackList p, #forumPosts div, #upcomingSessions div, #receivedFeedback div, .notification-item {
+#chatMessages p,
+#forumPosts div,
+#upcomingSessions div,
+#receivedFeedback div,
+.notification-item {
     margin: 8px 0;
     padding: 10px 15px;
     border-bottom: 1px solid #edf2f7;
     word-wrap: break-word;
     background-color: #ffffff;
     border-radius: 6px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
-.dark-mode #chatMessages p, .dark-mode #feedbackList p, .dark-mode #forumPosts div, .dark-mode #upcomingSessions div, .dark-mode #receivedFeedback div, .dark-mode .notification-item {
+.dark-mode #chatMessages p,
+.dark-mode #forumPosts div,
+.dark-mode #upcomingSessions div,
+.dark-mode #receivedFeedback div,
+.dark-mode .notification-item {
     border-bottom: 1px solid #4a5568;
     background-color: #4a5568;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
-#chatMessages p:last-child, #feedbackList p:last-child, #forumPosts div:last-child, #upcomingSessions div:last-child, #receivedFeedback div:last-child, #matchNotifications div:last-child {
-    border-bottom: none;
-}
-
-/* User Authentication Card */
 .auth-card {
     background-color: rgba(255, 255, 255, 0.6);
     border-radius: 18px;
@@ -332,7 +376,7 @@ button:active {
     color: #2c3e50;
     border-bottom: none;
     padding-bottom: 0;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .dark-mode .auth-card {
@@ -344,7 +388,7 @@ button:active {
 
 .dark-mode .auth-card h2 {
     color: #e0e0e0;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .auth-card input {
@@ -376,6 +420,7 @@ button:active {
     border: 1px solid #fff;
     box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
 }
+
 .dark-mode .auth-card input:focus {
     background: rgba(70, 85, 110, 0.8);
     border: 1px solid #e0e0e0;
@@ -400,23 +445,41 @@ button:active {
     box-shadow: 0 5px 12px rgba(0, 188, 212, 0.4);
 }
 
-.auth-card p#authMessage {
-    margin-top: 20px;
-    font-size: 1rem;
-    font-weight: 500;
-    color: #e74c3c;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+.auth-switch-text {
+    margin-top: 10px;
+    font-size: 0.95rem;
 }
 
-.auth-card p#authMessage.success {
-    color: #27ae60;
+.auth-switch-text a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
 }
 
-/* Utility Classes */
+.auth-switch-text a:hover {
+    text-decoration: underline;
+}
+
 .hidden {
     display: none !important;
 }
 
 .app-page-section {
     display: none;
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .container {
+        padding: 12px;
+    }
 }

@@ -4,23 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SkillSwap App</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body class="dark-mode">
     <nav>
         <div class="logo">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4s7l-Yf41Qe0IITBw1KeyngzOetlRE0NbbA&s" alt="SkillSwap Logo" onerror="this.onerror=null;this.src='https://placehold.co/32x32/cccccc/000000?text=Logo';">
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4s7l-Yf41Qe0IITBw1KeyngzOetlRE0NbbA&s"
+                alt="SkillSwap Logo"
+                onerror="this.onerror=null;this.src='https://placehold.co/32x32/cccccc/000000?text=Logo';"
+            />
             SkillSwap
         </div>
+
         <ul>
-            <li><a onclick="displayPage('profileSection')">Profile</a></li>
-            <li><a onclick="displayPage('matchesSection')">Matches</a></li>
-            <li><a onclick="displayPage('sessionsSection')">Sessions</a></li>
-            <li><a onclick="displayPage('forumSection')">Forum</a></li>
-            <li><a onclick="displayPage('messagingSection')">Messages</a></li>
-            <li><a onclick="displayPage('feedbackSection')">Feedback</a></li>
-            <li><button class="toggle-dark-nav" onclick="toggleDarkMode()">Toggle Dark Mode</button></li>
-            <li><button id="logoutBtn" class="hidden" onclick="logout()">Logout</button></li>
+            <li><button type="button" class="nav-link" onclick="displayPage('profileSection')">Profile</button></li>
+            <li><button type="button" class="nav-link" onclick="displayPage('matchesSection')">Matches</button></li>
+            <li><button type="button" class="nav-link" onclick="displayPage('sessionsSection')">Sessions</button></li>
+            <li><button type="button" class="nav-link" onclick="displayPage('forumSection')">Forum</button></li>
+            <li><button type="button" class="nav-link" onclick="displayPage('messagingSection')">Messages</button></li>
+            <li><button type="button" class="nav-link" onclick="displayPage('feedbackSection')">Feedback</button></li>
+            <li><button type="button" class="toggle-dark-nav" onclick="toggleDarkMode()">Toggle Dark Mode</button></li>
+            <li><button type="button" id="logoutBtn" class="hidden" onclick="logout()">Logout</button></li>
         </ul>
     </nav>
 
@@ -30,8 +35,11 @@
                 <h2>Welcome Back!</h2>
                 <input type="email" id="loginEmail" placeholder="Email" required />
                 <input type="password" id="loginPassword" placeholder="Password" required />
-                <button id="loginBtn">Login</button>
-                <p class="auth-switch-text">Don't have an account? <a href="#" id="showRegisterBtn">Register here</a></p>
+                <button type="button" id="loginBtn">Login</button>
+                <p class="auth-switch-text">
+                    Don't have an account?
+                    <a href="#" id="showRegisterBtn">Register here</a>
+                </p>
             </div>
 
             <div id="registerSection" class="hidden">
@@ -39,9 +47,13 @@
                 <input type="email" id="registerEmail" placeholder="Email" required />
                 <input type="password" id="registerPassword" placeholder="Password" required />
                 <input type="password" id="registerConfirmPassword" placeholder="Confirm Password" required />
-                <button id="registerBtn">Register</button>
-                <p class="auth-switch-text">Already have an account? <a href="#" id="showLoginBtn">Login here</a></p>
+                <button type="button" id="registerBtn">Register</button>
+                <p class="auth-switch-text">
+                    Already have an account?
+                    <a href="#" id="showLoginBtn">Login here</a>
+                </p>
             </div>
+
             <p id="authMessage" class="message hidden"></p>
         </div>
 
@@ -55,6 +67,7 @@
 
                         <label for="teach">I can teach:</label>
                         <input type="text" id="teach" placeholder="e.g., JavaScript, Cooking" />
+
                         <label for="teachSkillLevel">My teaching skill level:</label>
                         <select id="teachSkillLevel">
                             <option value="Beginner">Beginner</option>
@@ -64,6 +77,7 @@
 
                         <label for="learn">I want to learn:</label>
                         <input type="text" id="learn" placeholder="e.g., Python, Guitar" />
+
                         <label for="learnSkillLevel">My learning interest level:</label>
                         <select id="learnSkillLevel">
                             <option value="Beginner">Beginner</option>
@@ -79,13 +93,15 @@
                 </div>
             </div>
 
-            <div id="matchesSection" class="app-page-section" style="display: none;">
+            <div id="matchesSection" class="app-page-section">
                 <div class="card">
                     <h2>Potential Skill Matches</h2>
+
                     <h3>New Match Notifications</h3>
                     <div id="matchNotifications">
                         <p>Waiting for relevant skill matches...</p>
                     </div>
+
                     <h3>Your Matches</h3>
                     <div id="matchResults">
                         <p>Update your profile to find matches!</p>
@@ -96,22 +112,26 @@
             <div id="sessionsSection" class="app-page-section">
                 <div class="card">
                     <h2>Exchange Sessions</h2>
+
                     <h3>Propose a New Session</h3>
                     <input type="email" id="sessionPartnerEmail" placeholder="Partner's Email" required />
                     <input type="text" id="sessionSkill" placeholder="Skill to Exchange (e.g., Python Basics)" required />
                     <input type="datetime-local" id="sessionDateTime" required />
+
                     <label for="sessionDuration">Duration (minutes):</label>
                     <select id="sessionDuration">
                         <option value="30">30 minutes</option>
                         <option value="60">60 minutes</option>
                         <option value="90">90 minutes</option>
                     </select>
+
                     <label for="sessionType">Session Type:</label>
                     <select id="sessionType">
                         <option value="virtual">Virtual</option>
                         <option value="in-person">In-person</option>
                     </select>
-                    <button onclick="scheduleSession()">Schedule Session</button>
+
+                    <button type="button" onclick="scheduleSession()">Schedule Session</button>
 
                     <h3>Your Upcoming Sessions</h3>
                     <div id="upcomingSessions">
@@ -123,10 +143,12 @@
             <div id="forumSection" class="app-page-section">
                 <div class="card">
                     <h2>Community Forum</h2>
+
                     <h3>Create a New Post</h3>
                     <input type="text" id="forumTitle" placeholder="Post Title" required />
                     <textarea id="forumContent" placeholder="Your post content..." rows="5"></textarea>
-                    <button onclick="submitForumPost()">Post to Forum</button>
+                    <button type="button" onclick="submitForumPost()">Post to Forum</button>
+
                     <h3>Recent Posts</h3>
                     <div id="forumPosts">
                         <p>No forum posts yet. Be the first to post!</p>
@@ -137,15 +159,18 @@
             <div id="messagingSection" class="app-page-section">
                 <div class="card">
                     <h2>In-App Messaging</h2>
-                    <div id="chatMessages"></div>
+                    <div id="chatMessages">
+                        <p>No messages yet.</p>
+                    </div>
                     <textarea id="chatBox" placeholder="Type your message here..."></textarea>
-                    <button onclick="sendMessage()">Send Message</button>
+                    <button type="button" onclick="sendMessage()">Send Message</button>
                 </div>
             </div>
 
             <div id="feedbackSection" class="app-page-section">
                 <div class="card">
                     <h2>Feedback and Rating System</h2>
+
                     <h3>Leave Feedback for a Session</h3>
                     <input type="email" id="feedbackTargetEmail" placeholder="Email of partner" required />
                     <select id="rating">
@@ -156,13 +181,15 @@
                         <option value="1">1 Star - Poor</option>
                     </select>
                     <textarea id="feedbackText" placeholder="Your detailed feedback..." rows="3"></textarea>
-                    <button onclick="submitSessionFeedback()">Submit Session Feedback</button>
+                    <button type="button" onclick="submitSessionFeedback()">Submit Session Feedback</button>
+
                     <h3>Received Feedback</h3>
-                    <div id="receivedFeedback"></div>
+                    <div id="receivedFeedback">
+                        <p>No feedback received yet.</p>
+                    </div>
                 </div>
             </div>
-
-            </div>
+        </div>
     </div>
 
     <script type="module" src="script.js"></script>
